@@ -1,0 +1,114 @@
+1. Introdução
+
+O presente relatório descreve o desenvolvimento de um Sistema de Empréstimo de Livros, implementado em linguagem C de maneira simples e funcional. O sistema foi projetado para permitir o cadastro, a listagem, a ordenação e o controle de empréstimos dos livros de uma biblioteca. Além disso, o relatório apresenta a justificativa para a escolha da estrutura de dados utilizada, bem como a explicação do algoritmo de ordenação implementado no projeto.
+
+2. Escolha da Estrutura de Dados
+
+Para o projeto, foi utilizada a estrutura de dados Lista Sequencial (array).
+
+Motivos da escolha:
+
+Simplicidade de implementação:
+Uma lista baseada em vetor (array) é fácil de programar em C, pois não demanda ponteiros complexos ou alocação dinâmica obrigatória.
+
+Acesso rápido aos elementos:
+Como os índices são diretos, é possível acessar qualquer livro rapidamente usando lista[i].
+
+Tamanho conhecido previamente:
+O enunciado do exercício não exige que o sistema cresça indefinidamente, então um limite fixo (ex.: 100 livros) é adequado.
+
+Facilidade na ordenação:
+A maioria dos algoritmos de ordenação clássicos (bubble sort, selection sort, insertion sort) é mais simples de aplicar em arrays.
+
+Desempenho compatível com o objetivo do exercício:
+Mesmo que a lista sequencial não seja a estrutura mais eficiente para sistemas grandes, ela é suficiente e didática para o propósito do trabalho.
+
+3. Funcionamento Geral do Sistema
+
+O sistema é composto por um menu simples que permite ao usuário realizar as seguintes operações:
+
+1) Cadastrar Livro
+
+O usuário informa:
+
+Título do livro
+
+Autor
+
+Código de identificação
+
+Status do livro (disponível ou emprestado)
+
+Essa informação é armazenada em uma posição livre do array.
+
+2) Listar Livros
+
+Mostra todos os livros cadastrados, exibindo:
+
+Código
+
+Título
+
+Autor
+
+Situação (disponível / emprestado)
+
+Essa listagem pode também ser ordenada antes da exibição.
+
+3) Ordenar Livros
+
+Os livros são ordenados por título, usando o algoritmo Selection Sort.
+
+O objetivo dessa ordenação é facilitar ao usuário a busca e visualização dos livros disponíveis.
+
+4) Realizar Empréstimo
+
+O usuário informa o código do livro.
+O sistema verifica:
+
+Se o livro existe
+
+Se está disponível
+
+Se estiver disponível, muda seu status para emprestado.
+
+5) Devolver Livro
+
+O usuário informa o código novamente.
+Caso esteja marcado como emprestado, o sistema muda para disponível.
+
+6) Sair
+
+Encerra o programa.
+
+4. Algoritmo de Ordenação Utilizado
+
+O algoritmo implementado foi o Selection Sort (Ordenação por Seleção), escolhido por ser um dos mais simples de entender e fácil de implementar em listas sequenciais.
+
+Funcionamento do Selection Sort:
+
+Percorre toda a lista procurando o menor elemento.
+
+Troca o menor elemento com o primeiro da lista.
+
+Repete o processo a partir do segundo elemento, depois do terceiro, e assim por diante.
+
+Por que ele foi escolhido?
+
+Código simples e curto
+
+Fácil de justificar academicamente
+
+Funciona bem para listas pequenas (como no exercício)
+
+Permite demonstrar claramente o processo de comparação e troca
+
+Complexidade:
+
+O(n²) comparações
+
+Adequado para até algumas centenas de elementos
+
+5. Considerações Finais
+
+O sistema desenvolvido cumpre os requisitos básicos de um sistema de empréstimo de livros, permitindo cadastrar, listar, ordenar e controlar a disponibilidade das obras. A escolha da estrutura de dados (array) e do algoritmo de ordenação (Selection Sort) foi guiada pela simplicidade, clareza e adequação ao propósito didático do exercício.
